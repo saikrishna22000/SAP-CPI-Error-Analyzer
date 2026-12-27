@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Integration Resolve · CPI Error Analyzer</title><meta name="description" content="Diagnose SAP Cloud Integration errors and explore practical troubleshooting runbooks."><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><path d="M9 10h13l8 8-8 8H9M9 30h13M9 10v20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="18" r="3.3" fill="#b6d2ff"/></svg></div><div><strong>Integration Resolve</strong><small>CLOUD INTEGRATION</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav aria-label="Main navigation">
+    <button class="nav-item active" data-view="analyzer"><span class="nav-icon">⌾</span> Error Analyzer</button>
+    <button class="nav-item" data-view="history"><span class="nav-icon">◷</span> Analysis History <span class="nav-count" id="history-count">0</span></button>
+    <button class="nav-item" data-view="knowledge"><span class="nav-icon">▤</span> Knowledge Base</button>
+    <button class="nav-item" data-view="about"><span class="nav-icon">◇</span> Project & Architecture</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="status-box"><span class="status-dot"></span><div><strong>Knowledge-base mode</strong><small>Local diagnostic engine</small></div></div><p>Independent portfolio project<br>Not affiliated with SAP.</p></div>
+</aside>
+<div class="main">
+  <header class="topbar"><button id="mobile-toggle" aria-label="Toggle navigation">☰</button><span class="breadcrumb">Workspace <span>/</span> <strong id="current-view">Error Analyzer</strong></span><div class="top-right"><span class="privacy"><span class="shield">♧</span> Local processing</span><div class="avatar" aria-label="Workspace">IR</div></div></header>
+  <main class="content">
+    <section id="view-analyzer" class="view">
+      <div class="intro"><div><div class="eyebrow"><span class="mini-line"></span> SAP CLOUD INTEGRATION</div><h1>Diagnose integration errors.</h1><p>Turn failed message logs into actionable troubleshooting guidance.</p></div><button class="button secondary" id="sample-top">Try a sample</button></div>
+      <div class="metrics">
+        <div class="metric"><span class="metric-icon blue">⌕</span><div><small>Analyses completed</small><strong id="total-metric">0</strong></div></div>
+        <div class="metric"><span class="metric-icon purple">▤</span><div><small>Diagnostic runbooks</small><strong id="rule-metric">—</strong></div></div>
+        <div class="metric"><span class="metric-icon green">✓</span><div><small>Matched diagnoses</small><strong id="matched-metric">0</strong></div></div>
+      </div>
+      <div class="workspace-heading"><h2>Diagnostic workspace</h2><span>Logs are analyzed in your browser</span></div>
+      <div class="workspace-grid">
+        <section class="panel input-panel">
+          <div class="panel-head"><div class="panel-title"><span class="step-icon">&gt;_</span><div><h3>Message log</h3><p>Paste a failed CPI message or exception.</p></div></div><button class="icon-button" id="clear-log" title="Clear log" aria-label="Clear log">×</button></div>
+          <form id="analyze-form">
+            <label for="iflow">Integration flow <span>Optional</span></label><input id="iflow" placeholder="e.g. OrderProcessing_iFlow" autocomplete="off" maxlength="120">
+            <div class="field-row"><div><label for="adapter">Adapter / component</label><select id="adapter"><option value="">Auto-detect</option><option>HTTP</option><option>HTTPS</option><option>OData</option><option>SOAP</option><option>SFTP</option><option>IDoc</option><option>Groovy Script</option><option>Message Mapping</option><option>XML / JSON Converter</option><option>ProcessDirect</option><option>JMS</option></select></div><div><label for="env">Environment</label><select id="env"><option>Development</option><option>Test</option><option>Production</option><option>Not specified</option></select></div></div>
+            <label for="log">Error log <span id="char-count">0 characters</span></label>
+            <div class="editor"><div class="editor-top"><span><i></i><i></i><i></i> message-processing.log</span><label class="upload-label" for="upload">↑ Upload log</label><input type="file" id="upload" accept=".log,.txt,.xml,.json,.csv" hidden></div><textarea id="log" spellcheck="false" required maxlength="60000" placeholder="Paste the error message from Monitor → Message Processing…"></textarea></div>
+            <div class="privacy-note"><span>ⓘ</span> Remove personal data and secrets before pasting. Common credentials are masked in saved reports.</div>
+            <button class="button primary analyze" type="submit"><span>✦</span> Analyze error</button>
+            <div id="form-message" role="status" class="form-message"></div>
+          </form>
+        </section>
+        <section class="panel result-panel" id="result-panel" aria-live="polite">
+          <div class="panel-head"><div class="panel-title"><span class="step-icon violet">✦</span><div><h3>Diagnosis</h3><p>Likely causes and practical next steps.</p></div></div><span class="subtle-badge" id="result-status">Ready</span></div>
+          <div id="diagnosis-content" class="empty-result"><div class="empty-orbit"><span>⌕</span></div><h3>Ready to diagnose</h3><p>Paste an error log or try a sample to see the likely root cause, verification steps and recommended fixes.</p></div>
+        </section>
+      </div>
+      <section class="sample-section"><div class="workspace-heading"><h2>Sample error scenarios</h2><span>Click a scenario to populate the log</span></div><div class="samples" id="samples"></div></section>
+    </section>
+    <section id="view-history" class="view hidden">
+      <div class="intro"><div><div class="eyebrow"><span class="mini-line"></span> WORKSPACE</div><h1>Analysis history</h1><p>Review diagnoses saved on this device.</p></div><button class="button secondary danger" id="clear-history">Clear history</button></div>
+      <section class="panel history-panel"><div class="panel-head"><div><h3>Recent analyses</h3><p>Only masked logs and metadata are stored locally.</p></div><input id="history-search" placeholder="Search diagnoses…" aria-label="Search history"></div><div id="history-list"></div></section>
+    </section>
+    <section id="view-knowledge" class="view hidden">
+      <div class="intro"><div><div class="eyebrow"><span class="mini-line"></span> REFERENCE</div><h1>Troubleshooting knowledge base</h1><p>Explore common SAP CPI error patterns and how to investigate them.</p></div></div>
+      <div class="panel search-panel"><input id="kb-search" placeholder="Search error codes, adapters, exceptions…" aria-label="Search runbooks"><select id="kb-filter" aria-label="Filter by category"><option value="">All categories</option></select></div><div class="kb-grid" id="kb-grid"></div>
+    </section>
+    <section id="view-about" class="view hidden">
+      <div class="intro"><div><div class="eyebrow"><span class="mini-line"></span> PORTFOLIO PROJECT</div><h1>Project architecture</h1><p>How the SAP CPI Error Analyzer turns log text into structured diagnosis.</p></div></div>
+      <div class="panel about-panel"><h3>Current implementation</h3><p>This is a working knowledge-base prototype, not a live SAP tenant integration or a connected generative AI model. It matches error signatures and provides runbooks, so it can work without an API key.</p><div class="architecture"><div><span>01</span><strong>Log input</strong><small>Paste or upload</small></div><b>→</b><div><span>02</span><strong>Preprocessing</strong><small>Mask known credentials</small></div><b>→</b><div><span>03</span><strong>Rule matching</strong><small>Rank signatures</small></div><b>→</b><div><span>04</span><strong>Diagnosis</strong><small>Evidence + runbook</small></div></div><h3>Next step: genuine GenAI + SAP integration</h3><div class="architecture"><div><strong>SAP CPI API</strong><small>Tenant credentials on server</small></div><b>→</b><div><strong>Python / FastAPI</strong><small>Authorized, sanitized logs</small></div><b>→</b><div><strong>RAG + LLM</strong><small>Retrieve runbooks; generate grounded answers</small></div><b>→</b><div><strong>Guardrails</strong><small>No secrets; human approval</small></div></div><p>A production system needs authorized SAP monitoring API access, an LLM provider configured server-side, access control, audit logging and validation. Do not automatically retry production transactions; confirm idempotency and business impact first.</p></div>
+      <div class="panel about-panel"><h3>Reference documentation</h3><p>These official SAP Help Portal pages provide additional context for investigating failed messages and integration components.</p><div class="doc-links"><a target="_blank" rel="noreferrer" href="https://help.sap.com/docs/cloud-integration/sap-cloud-integration/checking-out-message-processing-log">Checking Out the Message Processing Log <span>↗</span></a><a target="_blank" rel="noreferrer" href="https://help.sap.com/docs/integration-suite/sap-integration-suite/troubleshooting-message-mapping">Troubleshooting Message Mapping <span>↗</span></a><a target="_blank" rel="noreferrer" href="https://help.sap.com/docs/cloud-integration/sap-cloud-integration/groovy-script">Scripts <span>↗</span></a><a target="_blank" rel="noreferrer" href="https://help.sap.com/docs/cloud-integration/sap-cloud-integration/don-t-throw-exception-on-failure">HTTP Exception Handling <span>↗</span></a></div></div>
+    </section>
+    <footer>Integration Resolve <span>·</span> Built for learning and diagnostic assistance. Always validate changes in a test environment.</footer>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+<script src="knowledge.js"></script><script src="app.js"></script><script src="genai.js"></script>
+</body></html>
